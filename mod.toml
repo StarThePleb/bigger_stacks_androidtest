@@ -1,6 +1,6 @@
-id = "bigger_stacks_3.0.0"
+id = "bigger_stacks_update"
 name = "Bigger Stacks"
-version = "1.0.1"
+version = "1.0.3"
 authors = ["The Modtopia contributors, Updated by Masoreshi"]
 description = "More of an item in one slot of your bag and boxes, up to 255 (the most the save can hold). Before you remove this mod, split stacks that are larger than the game's own size."
 license = "MIT"
