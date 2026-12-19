@@ -79,15 +79,10 @@ jobs:
           (cd combined && zip -r "../${PKMOD}" .)
           SHA=$(sha256sum "${PKMOD}" | awk '{print $1}')
           echo "SHA256: ${SHA}"
-          echo "PKMOD=${PKMOD}" >> $GITHUB_ENV
-          echo "SHA=${SHA}" >> $GITHUB_ENV
+          echo "PKMOD=${PKMOD}" >> "$GITHUB_ENV"
+          echo "SHA=${SHA}" >> "$GITHUB_ENV"
       - uses: softprops/action-gh-release@v2
         with:
-          files: ${{ env.PKMOD }}
-          body: |
-            SHA-256: `${{ env.SHA }}`
+          files: "${{ env.PKMOD }}"
+          body: "SHA-256: ${{ env.SHA }}"
 ```[cite: 4, 6]
-
-If GitHub won't let you edit `.github/workflows/release.yaml` in the browser (for example, a workflow-permission error on a fork), share a screenshot or the exact error message.
-
-<FollowUp label="Want the matching CMakeLists.txt block to double-check your root file?" query="Show me the exact CMakeLists.txt content to paste into the root of my repo so ANDROID is supported."/>
