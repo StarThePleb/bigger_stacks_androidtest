@@ -83,6 +83,5 @@ jobs:
           echo "SHA=${SHA}" >> "$GITHUB_ENV"
       - uses: softprops/action-gh-release@v2
         with:
-          files: "${{ env.PKMOD }}"
+          files: ${{ env.PKMOD }}
           body: "SHA-256: ${{ env.SHA }}"
-```[cite: 4, 6]
