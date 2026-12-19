@@ -37,8 +37,31 @@ jobs:
           name: stage-${{ matrix.platform }}
           path: out/
 
+  build-android-arm64:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: android-actions/setup-android@v3
+      - name: Configure & Build (android-arm64)
+        run: |
+          cmake -B build-android -DCMAKE_BUILD_TYPE=Release \
+            -DCMAKE_TOOLCHAIN_FILE="$ANDROID_NDK_HOME/build/cmake/android.toolchain.cmake" \
+            -DANDROID_ABI=arm64-v8a \
+            -DANDROID_PLATFORM=android-24
+          cmake --build build-android --config Release
+      - name: Normalize stage layout
+        shell: bash
+        run: |
+          mkdir -p out/bin/android-arm64
+          cp mod.toml out/
+          find build-android/stage -type f -name "mod.so" -exec cp {} out/bin/android-arm64/ \;
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stage-android-arm64
+          path: out/
+
   package:
-    needs: build
+    needs: [build, build-android-arm64]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/download-artifact@v4
@@ -50,6 +73,7 @@ jobs:
           cp -r artifacts/stage-linux-x64/* combined/
           cp -r artifacts/stage-windows-x64/* combined/
           cp -r artifacts/stage-macos-arm64/* combined/
+          cp -r artifacts/stage-android-arm64/* combined/
           VERSION="${GITHUB_REF_NAME#v}"
           PKMOD="bigger_stacks-${VERSION}.pkmod"
           (cd combined && zip -r "../${PKMOD}" .)
@@ -62,3 +86,8 @@ jobs:
           files: ${{ env.PKMOD }}
           body: |
             SHA-256: `${{ env.SHA }}`
+```[cite: 4, 6]
+
+If GitHub won't let you edit `.github/workflows/release.yaml` in the browser (for example, a workflow-permission error on a fork), share a screenshot or the exact error message.
+
+<FollowUp label="Want the matching CMakeLists.txt block to double-check your root file?" query="Show me the exact CMakeLists.txt content to paste into the root of my repo so ANDROID is supported."/>
